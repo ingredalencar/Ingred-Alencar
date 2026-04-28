@@ -1,0 +1,662 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Conflitos do Oriente Médio — SIS IB Geography</title>
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --blue:#1F4E79;--lblue:#D6E4F0;--rust:#922B21;--lrust:#FDEDEC;
+  --gold:#B7770D;--lgold:#FEF9E7;--teal:#0E6655;--lteal:#D1F2EB;
+  --gray:#F8F9FA;--dark:#1A1A1A;--mid:#555;--white:#fff;
+  --border:rgba(0,0,0,.12);
+}
+body{font-family:'Segoe UI',Arial,sans-serif;background:#F0F4F8;color:var(--dark);font-size:15px;line-height:1.65}
+
+/* HEADER */
+.doc-header{background:var(--white);border-bottom:3px solid var(--blue);padding:14px 24px 10px;display:flex;align-items:center;gap:20px;position:relative}
+.doc-header img{height:44px;flex-shrink:0}
+.header-fields{flex:1;display:grid;grid-template-columns:1fr 1fr;gap:3px 24px;font-size:13px}
+.header-fields span{color:var(--blue);font-weight:700}
+.hf-input{border:none;border-bottom:1px solid #CCC;outline:none;font-size:13px;width:140px;font-family:inherit;color:var(--dark)}
+.hf-input:focus{border-bottom-color:var(--blue)}
+
+/* TIMER */
+.timer-bar{background:var(--blue);color:#fff;padding:8px 24px;display:flex;align-items:center;gap:16px;font-size:13px}
+.timer-num{font-size:22px;font-weight:700;min-width:64px;font-variant-numeric:tabular-nums}
+.timer-btn{background:transparent;border:1px solid rgba(255,255,255,.4);color:#fff;padding:3px 12px;cursor:pointer;border-radius:3px;font-size:12px;font-family:inherit}
+.timer-btn:hover{background:rgba(255,255,255,.15)}
+.t-progress{flex:1;height:5px;background:rgba(255,255,255,.2);border-radius:3px;overflow:hidden}
+.t-fill{height:100%;background:#FFD700;border-radius:3px;transition:width 1s linear;width:0}
+.aula-badge{font-size:11px;opacity:.7;white-space:nowrap}
+
+/* NAV TABS */
+.nav-wrap{background:var(--white);border-bottom:2px solid var(--blue);overflow-x:auto}
+.nav-tabs{display:flex;padding:0 16px;gap:0;min-width:max-content}
+.nav-tab{padding:11px 18px;font-size:12px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;cursor:pointer;border-bottom:3px solid transparent;margin-bottom:-2px;color:var(--mid);transition:all .18s;user-select:none;white-space:nowrap}
+.nav-tab:hover{color:var(--dark)}
+.nav-tab.active{color:var(--rust);border-bottom-color:var(--rust)}
+.t-badge{display:inline-flex;align-items:center;justify-content:center;width:19px;height:19px;background:currentColor;color:#fff;border-radius:50%;font-size:10px;margin-right:5px;opacity:.85}
+
+/* CONTENT */
+.tab-pane{display:none;padding:24px;max-width:860px;margin:0 auto}
+.tab-pane.active{display:block}
+
+/* TYPOGRAPHY */
+.sec-label{font-size:10px;letter-spacing:.2em;text-transform:uppercase;color:var(--mid);margin-bottom:5px;display:flex;align-items:center;gap:6px}
+.sec-label::before{content:'';width:8px;height:8px;border-radius:50%;background:var(--rust);flex-shrink:0}
+.sec-title{font-size:1.55rem;font-weight:700;color:var(--blue);margin-bottom:8px;line-height:1.2}
+.rule{width:40px;height:3px;background:var(--gold);margin-bottom:18px}
+p{font-size:.92rem;line-height:1.72;color:var(--dark);margin-bottom:.9rem}
+
+/* BANNERS */
+.banner{background:var(--blue);color:#fff;border-radius:5px;padding:14px 18px;margin-bottom:20px}
+.banner .b-num{font-size:10px;letter-spacing:.2em;text-transform:uppercase;color:#FFD700;margin-bottom:3px}
+.banner .b-title{font-size:1.1rem;font-weight:700}
+.banner .b-sub{font-size:.8rem;opacity:.75;margin-top:3px;font-style:italic}
+
+/* INFO BOX */
+.info-box{display:flex;border-radius:4px;overflow:hidden;margin-bottom:16px}
+.ib-stripe{width:5px;flex-shrink:0}
+.ib-body{flex:1;padding:14px 16px;font-size:.875rem;line-height:1.65}
+.ib-body strong{display:block;margin-bottom:6px;font-size:.85rem}
+.ib-body p{margin-bottom:.4rem;font-size:.875rem}
+.ib-body p:last-child{margin-bottom:0}
+.ib-blue{background:var(--lblue)}.ib-blue .ib-stripe{background:var(--blue)}.ib-blue strong{color:var(--blue)}
+.ib-gold{background:var(--lgold)}.ib-gold .ib-stripe{background:var(--gold)}.ib-gold strong{color:var(--gold)}
+.ib-teal{background:var(--lteal)}.ib-teal .ib-stripe{background:var(--teal)}.ib-teal strong{color:var(--teal)}
+.ib-rust{background:var(--lrust)}.ib-rust .ib-stripe{background:var(--rust)}.ib-rust strong{color:var(--rust)}
+
+/* CONCEPT GRID */
+.cg{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:16px}
+@media(max-width:600px){.cg{grid-template-columns:1fr}}
+.cg-card{background:var(--white);border:1px solid var(--border);border-radius:5px;padding:14px}
+.cg-card h4{font-size:.85rem;font-weight:700;margin-bottom:6px;color:var(--blue)}
+.cg-card p{font-size:.82rem;margin-bottom:0;color:var(--mid)}
+
+/* TIMELINE */
+.timeline{position:relative;margin:16px 0}
+.timeline::before{content:'';position:absolute;left:74px;top:0;bottom:0;width:2px;background:linear-gradient(to bottom,var(--rust),var(--gold),var(--teal))}
+.tl-item{display:flex;gap:14px;margin-bottom:16px;cursor:pointer}
+.tl-year{min-width:68px;text-align:right;font-size:.9rem;font-weight:700;color:var(--rust);padding-top:3px}
+.tl-dot{width:14px;height:14px;border-radius:50%;background:var(--white);border:2.5px solid var(--rust);flex-shrink:0;margin-top:4px;position:relative;z-index:1;transition:background .2s}
+.tl-item:hover .tl-dot,.tl-item.open .tl-dot{background:var(--rust)}
+.tl-body{flex:1}
+.tl-title{font-weight:700;font-size:.9rem;margin-bottom:2px}
+.tl-desc{font-size:.82rem;color:var(--mid)}
+.tl-detail{display:none;margin-top:10px;padding:12px;background:var(--white);border-radius:4px;border:1px solid var(--border);font-size:.855rem;line-height:1.65}
+.tl-item.open .tl-detail{display:block}
+
+/* CONFLICT CARDS */
+.conflict-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(255px,1fr));gap:12px;margin-bottom:16px}
+.c-card{background:var(--white);border:1px solid var(--border);border-radius:5px;overflow:hidden;cursor:pointer;transition:transform .18s,box-shadow .18s}
+.c-card:hover{transform:translateY(-2px);box-shadow:0 4px 16px rgba(0,0,0,.1)}
+.c-stripe{height:4px}
+.c-head{padding:12px 14px 8px;display:flex;justify-content:space-between;align-items:flex-start}
+.c-head h3{font-size:.88rem;font-weight:700;line-height:1.3}
+.c-period{font-size:.78rem;color:var(--mid);margin-top:2px}
+.c-icon{font-size:1.3rem}
+.c-body{padding:0 14px 12px;font-size:.82rem;color:var(--mid);line-height:1.55}
+.c-tags{display:flex;flex-wrap:wrap;gap:5px;margin-top:8px}
+.c-tag{font-size:10px;padding:2px 8px;border-radius:2px;font-weight:700;letter-spacing:.05em}
+.c-expand{max-height:0;overflow:hidden;transition:max-height .4s ease;padding:0 14px;font-size:.84rem;line-height:1.65;border-top:0 solid var(--border)}
+.c-card.open .c-expand{max-height:700px;padding:12px 14px;border-top-width:1px}
+.c-expand ul{margin:.4rem 0 .4rem 1.2rem}
+.c-expand li{margin-bottom:.3rem}
+.c-expand .warn{margin-top:10px;padding:8px 12px;border-radius:3px;font-size:.82rem;font-weight:600}
+.c-expand .warn.rust{background:var(--lrust);color:var(--rust)}
+.c-expand .warn.teal{background:var(--lteal);color:var(--teal)}
+
+/* QUIZ */
+.q-block{background:var(--white);border:1px solid var(--border);border-radius:5px;padding:18px;margin-bottom:16px}
+.q-src{font-size:10px;text-transform:uppercase;letter-spacing:.12em;color:var(--rust);font-weight:700;margin-bottom:6px}
+.q-text{font-size:.9rem;font-weight:700;line-height:1.5;margin-bottom:12px}
+.q-opts{list-style:none;display:flex;flex-direction:column;gap:7px}
+.q-opt{display:flex;align-items:flex-start;gap:10px;padding:9px 12px;border:1px solid var(--border);border-radius:4px;cursor:pointer;font-size:.865rem;line-height:1.5;transition:all .15s;background:var(--white)}
+.q-opt:hover:not(.revealed){background:var(--lblue);border-color:var(--blue)}
+.q-opt.correct{background:var(--lteal);border-color:var(--teal);color:var(--teal)}
+.q-opt.wrong{background:var(--lrust);border-color:var(--rust);color:var(--rust)}
+.q-opt.revealed{cursor:default}
+.q-letter{font-weight:700;font-size:12px;flex-shrink:0;width:18px;margin-top:1px}
+.q-fb{display:none;margin-top:10px;padding:10px 14px;border-radius:4px;font-size:.855rem;line-height:1.6}
+.q-fb.show{display:block}
+.q-fb.ok{background:var(--lteal);border-left:3px solid var(--teal)}
+.q-fb.err{background:var(--lrust);border-left:3px solid var(--rust)}
+
+/* REFLECTION */
+.reflect-card{background:var(--white);border:1px solid var(--border);border-radius:5px;padding:16px;margin-bottom:12px}
+.reflect-card h4{font-size:.875rem;font-weight:700;margin-bottom:10px;color:var(--blue)}
+.reflect-card textarea{width:100%;border:1px solid var(--border);border-radius:4px;padding:10px;font-family:inherit;font-size:.875rem;line-height:1.6;resize:vertical;min-height:100px;background:var(--gray);color:var(--dark)}
+.reflect-card textarea:focus{outline:none;border-color:var(--blue)}
+.saved-msg{display:none;margin-top:6px;font-size:.8rem;color:var(--teal);font-weight:600}
+
+/* DIFF TABS */
+.diff-tabs{display:flex;gap:6px;margin-bottom:12px}
+.diff-tab{padding:6px 14px;font-size:12px;font-weight:700;letter-spacing:.05em;text-transform:uppercase;border:1px solid var(--border);border-radius:3px;cursor:pointer;background:var(--white);color:var(--mid);transition:all .18s}
+.diff-tab.active{background:var(--blue);color:#fff;border-color:var(--blue)}
+.diff-pane{display:none}
+.diff-pane.active{display:block}
+
+/* SCORE BAR */
+.score-bar{position:sticky;bottom:0;background:#fff;border-top:2px solid var(--blue);padding:8px 24px;display:flex;align-items:center;gap:16px;font-size:12px;z-index:100}
+.score-dot{width:8px;height:8px;border-radius:50%;background:var(--teal)}
+
+/* FOOTER */
+.doc-footer{background:var(--white);border-top:3px solid var(--blue);padding:10px 24px;display:flex;align-items:center;gap:16px;font-size:12px;color:var(--mid)}
+.doc-footer img{height:36px}
+
+/* NEXT BTN */
+.next-btn{display:inline-block;margin-top:16px;background:var(--rust);color:#fff;border:none;padding:9px 20px;border-radius:4px;font-family:inherit;font-size:.875rem;font-weight:700;cursor:pointer;transition:background .18s}
+.next-btn:hover{background:#7B241C}
+
+/* TABLE */
+.fill-table{width:100%;border-collapse:collapse;font-size:.84rem;margin-bottom:16px}
+.fill-table th{background:var(--blue);color:#fff;padding:8px 10px;text-align:left;font-weight:700;font-size:.82rem}
+.fill-table td{padding:8px 10px;border:1px solid var(--border);vertical-align:top}
+.fill-table tr:nth-child(even) td{background:var(--gray)}
+.fill-table input{width:100%;border:none;background:transparent;font-family:inherit;font-size:.84rem;outline:none;color:var(--dark)}
+.fill-table input:focus{border-bottom:1px solid var(--blue)}
+</style>
+</head>
+<body>
+
+<div class="doc-header">
+  <img src="data:image/png;base64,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" alt="SIS Swiss International School">
+  <div class="header-fields">
+    <div><span>Atividade:</span> Conflitos no Oriente Médio &nbsp;|&nbsp; <span>Disciplina:</span> Geografia</div>
+    <div><span>Professor/a:</span> Ingred Alencar &nbsp;&nbsp; <span>Data:</span> <input class="hf-input" style="width:110px" placeholder="__/__/____"></div>
+    <div><span>Nome:</span> <input class="hf-input" style="width:200px" placeholder="________________________"></div>
+    <div><span>Turma:</span> <input class="hf-input" style="width:80px" placeholder="_____"></div>
+  </div>
+</div>
+
+<div class="timer-bar">
+  <span style="font-size:11px;text-transform:uppercase;letter-spacing:.12em;color:#FFD700">Tempo</span>
+  <span class="timer-num" id="timerDisp">90:00</span>
+  <button class="timer-btn" onclick="startTimer()">&#9654; Iniciar</button>
+  <button class="timer-btn" onclick="pauseTimer()">&#9646;&#9646; Pausar</button>
+  <button class="timer-btn" onclick="resetTimer()">&#8635;</button>
+  <div class="t-progress"><div class="t-fill" id="tFill"></div></div>
+  <span class="aula-badge" id="aulaInd">Aula 1 de 2 &middot; 45 min cada</span>
+</div>
+
+<div class="nav-wrap">
+  <div class="nav-tabs">
+    <div class="nav-tab active" id="tab-obj" onclick="showTab('obj')"><span class="t-badge">1</span>Objetivos</div>
+    <div class="nav-tab" id="tab-cont" onclick="showTab('cont')"><span class="t-badge">2</span>Conteúdo</div>
+    <div class="nav-tab" id="tab-fix" onclick="showTab('fix')"><span class="t-badge">3</span>Fixação</div>
+    <div class="nav-tab" id="tab-vest" onclick="showTab('vest')"><span class="t-badge">4</span>Vestibular</div>
+    <div class="nav-tab" id="tab-ref" onclick="showTab('ref')"><span class="t-badge">5</span>Reflexão</div>
+    <div class="nav-tab" id="tab-diff" onclick="showTab('diff')"><span class="t-badge">6</span>Diferenciação</div>
+  </div>
+</div>
+
+<!-- ═══════════ TAB 1: OBJETIVOS ═══════════ -->
+<div class="tab-pane active" id="pane-obj">
+  <div class="sec-label">Seção 1.1 – 1.2 · Primeiros 15 minutos</div>
+  <div class="sec-title">Objetivos &amp; Retomada Geográfica</div>
+  <div class="rule"></div>
+
+  <div class="info-box ib-gold">
+    <div class="ib-stripe"></div>
+    <div class="ib-body">
+      <strong>📋 Instrução</strong>
+      <p>Trabalhe com seriedade e autonomia. Siga a ordem das abas (1→6). Você terá 2 aulas (90 minutos) para realizá-la. Estes temas são cobrados no ENEM e demais vestibulares.</p>
+    </div>
+  </div>
+
+  <div class="banner">
+    <div class="b-num">Objetivos de Aprendizagem</div>
+    <div class="b-title">Ao final desta aula você será capaz de:</div>
+  </div>
+  <ul style="margin:0 0 16px 1.4rem;font-size:.9rem;line-height:1.8">
+    <li>Localizar geograficamente os países e conflitos no Oriente Médio</li>
+    <li>Analisar o papel do petróleo como recurso geopolítico nos conflitos</li>
+    <li>Relacionar os conflitos aos conceitos de <strong>território, poder e soberania</strong> (IB DP)</li>
+    <li>Identificar os interesses das potências (EUA, URSS, países árabes) na região</li>
+    <li>Resolver questões de ENEM, Fuvest, Unicamp e PAS/UnB sobre geopolítica do Oriente Médio</li>
+  </ul>
+
+  <p><strong>Retomada — antes de avançar, responda mentalmente:</strong> Você sabe localizar o Irã, Iraque, Afeganistão e Kuwait no mapa? O que é petrodólar? O que diferencia xiitas de sunitas? Se sentir insegurança, revise o quadro abaixo.</p>
+
+  <div class="cg">
+    <div class="cg-card">
+      <h4>🌍 Oriente Médio</h4>
+      <p>Irã, Iraque, Arábia Saudita, Israel, Afeganistão, Kuwait e outros. Detém ~48% das reservas globais de petróleo. Tensões étnicas, religiosas e coloniais desde o séc. XIX (colonialismo britânico e francês).</p>
+    </div>
+    <div class="cg-card">
+      <h4>⚔️ Território e Poder — IB DP</h4>
+      <p>Território: espaço sob soberania estatal (físico + simbólico). Hard power: militar/econômico. Soft power: cultural/diplomático. Estado frágil: sem monopólio da força nem controle territorial.</p>
+    </div>
+    <div class="cg-card">
+      <h4>🛢️ Petróleo &amp; Petrodólar</h4>
+      <p>O petróleo é negociado em dólares (petrodólar) — explica o interesse estratégico americano. O Oriente Médio detém as maiores reservas. Controlar ou desestabilizar produtores afeta a economia global.</p>
+    </div>
+    <div class="cg-card">
+      <h4>🕌 Xiismo vs Sunismo</h4>
+      <p>Sunitas: ~85–90% dos muçulmanos (maioria árabe). Xiitas: minoria global, maioria no Irã, Iraque e Líbano. A divisão é instrumento de poder geopolítico regional — ex: Irã financiando Hezbollah.</p>
+    </div>
+  </div>
+
+  <div class="info-box ib-blue">
+    <div class="ib-stripe"></div>
+    <div class="ib-body">
+      <strong>🗺️ Fio Condutor — Os 6 Conflitos São Encadeados</strong>
+      <p>Rev. Iraniana (1979) → desequilíbrio → Guerra Irã-Iraque (1980–88) → Iraque endividado → Guerra do Golfo (1991) → bases americanas na Arábia Saudita → radicalização → 11/09 (2001) → Afeganistão (2001) → Iraque (2003) → ISIS (2013). Cada conflito cria condições geopolíticas para o seguinte.</p>
+    </div>
+  </div>
+  <button class="next-btn" onclick="showTab('cont')">Avançar para o Conteúdo →</button>
+</div>
+
+<!-- ═══════════ TAB 2: CONTEÚDO ═══════════ -->
+<div class="tab-pane" id="pane-cont">
+  <div class="sec-label">Seção 2 — Desenvolvimento · 30 minutos</div>
+  <div class="sec-title">Os Seis Conflitos</div>
+  <div class="rule"></div>
+  <p>Clique em cada conflito para expandir o conteúdo detalhado.</p>
+
+  <div class="conflict-grid">
+
+    <div class="c-card" onclick="toggleCard(this)">
+      <div class="c-stripe" style="background:var(--rust)"></div>
+      <div class="c-head"><div><h3>Revolução Iraniana</h3><div class="c-period">1979</div></div><span class="c-icon">☪️</span></div>
+      <div class="c-body">Queda do Xá, ascensão de Khomeini, 1ª República Islâmica moderna.
+        <div class="c-tags"><span class="c-tag" style="background:var(--lrust);color:var(--rust)">Islã Político</span><span class="c-tag" style="background:var(--lgold);color:var(--gold)">ENEM</span></div>
+      </div>
+      <div class="c-expand">
+        <p><strong>Contexto geográfico:</strong> Irã — 2º maior Estado do Oriente Médio (1,6 mi km²), posição estratégica entre o Golfo Pérsico e o Mar Cáspio, 4ª maior reserva de petróleo do mundo.</p>
+        <p><strong>O que aconteceu:</strong> O Xá Reza Pahlavi (aliado dos EUA) foi deposto após protestos generalizados. O Aiatolá Khomeini proclamou a República Islâmica — 1º Estado teocrático moderno. Crise dos reféns americanos (444 dias, 1979–81).</p>
+        <p><strong>Impacto territorial e geopolítico:</strong></p>
+        <ul>
+          <li>Irã financia movimentos xiitas no Líbano (Hezbollah), Gaza e Iêmen — projeção de poder via soft power religioso-territorial</li>
+          <li>Países árabes sunitas temem "efeito dominó" xiita → aproximação com os EUA</li>
+          <li>Saddam Hussein vê a revolução como ameaça → causa imediata da guerra Irã-Iraque</li>
+        </ul>
+        
+      </div>
+    </div>
+
+    <div class="c-card" onclick="toggleCard(this)">
+      <div class="c-stripe" style="background:#8B0000"></div>
+      <div class="c-head"><div><h3>Guerra Irã-Iraque</h3><div class="c-period">1980–1988</div></div><span class="c-icon">💣</span></div>
+      <div class="c-body">8 anos de guerra de trincheiras. ~1 milhão de mortos. Nenhum vencedor.
+        <div class="c-tags"><span class="c-tag" style="background:#FFE0E0;color:#8B0000">Proxy War</span><span class="c-tag" style="background:var(--lgold);color:var(--gold)">Unicamp</span></div>
+      </div>
+      <div class="c-expand">
+        <p><strong>Causa geográfica central:</strong> Disputa pelo <em>Shatt al-Arab</em> (rio fronteiriço — único acesso do Iraque ao Golfo Pérsico) e pela província de Khuzestan (rica em petróleo, maioria árabe, dentro do território iraniano).</p>
+        <p><strong>O conflito:</strong> Iraque invadiu o Irã em setembro de 1980. Guerra de trincheiras de 8 anos, uso de armas químicas pelo Iraque contra civis e curdos. Estima-se 500.000–1 milhão de mortos.</p>
+        <p><strong>Dimensão do poder:</strong> EUA e URSS forneceram armas ao Iraque (proxy war — guerra por procuração da Guerra Fria). O petróleo do Golfo justificou o envolvimento das superpotências.</p>
+        <p><strong>Consequência territorial:</strong> Nenhum vencedor. Iraque endividado (~80 bi USD) com Kuwait e Arábia Saudita → causa direta da invasão do Kuwait em 1990.</p>
+        
+      </div>
+    </div>
+
+    <div class="c-card" onclick="toggleCard(this)">
+      <div class="c-stripe" style="background:var(--gold)"></div>
+      <div class="c-head"><div><h3>Guerra do Golfo</h3><div class="c-period">1990–1991</div></div><span class="c-icon">🛢️</span></div>
+      <div class="c-body">Iraque invade Kuwait. Coalização de 34 países expulsa em 100 horas.
+        <div class="c-tags"><span class="c-tag" style="background:var(--lgold);color:var(--gold)">Nova Ordem Mundial</span><span class="c-tag" style="background:var(--lblue);color:var(--blue)">Fuvest</span></div>
+      </div>
+      <div class="c-expand">
+        <p><strong>Causa geográfica:</strong> Iraque endividado anexou o Kuwait (agosto 1990) — Estado com as maiores reservas de petróleo per capita do mundo. Saddam alegou que Kuwait era historicamente parte do Iraque.</p>
+        <p><strong>Resposta internacional:</strong> Coalização de 34 países liderada pelos EUA <strong>com mandato da ONU (Resolução 678)</strong>. "Operação Tempestade no Deserto" expulsou o Iraque em 100 horas. 1ª guerra televisionada ao vivo (CNN).</p>
+        <p><strong>Impacto geopolítico permanente:</strong> EUA instalam bases militares na Arábia Saudita → irrita Osama Bin Laden → origem da Al-Qaeda como ameaça anti-americana. Bush anuncia a <em>"Nova Ordem Mundial"</em> — unipolaridade americana.</p>
+        
+      </div>
+    </div>
+
+    <div class="c-card" onclick="toggleCard(this)">
+      <div class="c-stripe" style="background:var(--teal)"></div>
+      <div class="c-head"><div><h3>Atentado 11 de Setembro</h3><div class="c-period">2001</div></div><span class="c-icon">🗽</span></div>
+      <div class="c-body">Al-Qaeda ataca os EUA. ~3.000 mortos. Início da "Guerra ao Terror".
+        <div class="c-tags"><span class="c-tag" style="background:var(--lteal);color:var(--teal)">Terrorismo</span><span class="c-tag" style="background:var(--lgold);color:var(--gold)">PAS UnB</span></div>
+      </div>
+      <div class="c-expand">
+        <p><strong>Contexto:</strong> Al-Qaeda — rede terrorista transnacional fundada pelo saudita Osama Bin Laden, com base no Afeganistão (sob proteção do regime Taliban). Em 11/09/2001, 19 terroristas derrubaram as Torres Gêmeas e atacaram o Pentágono.</p>
+        <p><strong>Causas geopolíticas (leitura geográfica):</strong></p>
+        <ul>
+          <li>Presença militar americana na Arábia Saudita (terra sagrada do islã) desde 1991</li>
+          <li>Apoio americano a regimes árabes autoritários e a Israel</li>
+          <li>Al-Qaeda armada indiretamente pelos EUA nos anos 1980 (guerra soviético-afegã) — "efeito bumerangue"</li>
+        </ul>
+        
+      </div>
+    </div>
+
+    <div class="c-card" onclick="toggleCard(this)">
+      <div class="c-stripe" style="background:#2E86C1"></div>
+      <div class="c-head"><div><h3>Guerra do Afeganistão</h3><div class="c-period">2001–2021</div></div><span class="c-icon">🏔️</span></div>
+      <div class="c-body">20 anos de ocupação. Estado frágil. Volta do Taliban em horas.
+        <div class="c-tags"><span class="c-tag" style="background:#EBF5FB;color:#2E86C1">Estado Frágil</span><span class="c-tag" style="background:var(--lgold);color:var(--gold)">IB DP</span></div>
+      </div>
+      <div class="c-expand">
+        <p><strong>Contexto geográfico:</strong> País <em>landlocked</em> (sem saída para o mar), montanhoso, etnicamente fragmentado (pashtuns, tajiques, hazaras). Historicamente ingovernável: resistiu ao Império Britânico (séc. XIX) e à URSS (1979–89).</p>
+        <p><strong>A invasão (2001):</strong> EUA e OTAN (Artigo 5º — ataque a um é ataque a todos) derrubam o Taliban em semanas. Mas o regime se reorganizou nas montanhas e no Paquistão (fronteiras porosas).</p>
+        <p><strong>Por que fracassou — fatores geográficos e territoriais:</strong></p>
+        <ul>
+          <li>Terreno montanhoso favorece guerrilha e dificulta ocupação</li>
+          <li>Fragmentação étnica e tribal — ausência de identidade nacional coesa</li>
+          <li>Fronteiras porosas com o Paquistão (refúgio do Taliban)</li>
+          <li>Ausência histórica de Estado centralizado legítimo (Estado frágil)</li>
+        </ul>
+        <p>20 anos, ~2.400 soldados americanos mortos, 240.000 afegãos. Em agosto de 2021, o Taliban retomou o poder em horas após a retirada americana — falência do <em>state-building</em>.</p>
+        
+      </div>
+    </div>
+
+    <div class="c-card" onclick="toggleCard(this)">
+      <div class="c-stripe" style="background:#6C3483"></div>
+      <div class="c-head"><div><h3>Invasão dos EUA ao Iraque</h3><div class="c-period">2003</div></div><span class="c-icon">⚖️</span></div>
+      <div class="c-body">Sem mandato ONU. ADMs nunca encontradas. ISIS como consequência.
+        <div class="c-tags"><span class="c-tag" style="background:#F5EEF8;color:#6C3483">Soberania</span><span class="c-tag" style="background:var(--lrust);color:var(--rust)">Fuvest</span></div>
+      </div>
+      <div class="c-expand">
+        <p><strong>Justificativa (depois revelada como falsa):</strong> O governo Bush alegou que o Iraque possuía armas de destruição em massa (ADMs) e tinha ligações com a Al-Qaeda. Colin Powell apresentou "provas" na ONU — depois reveladas como manipuladas.</p>
+        <p><strong>Dimensão geográfica real:</strong></p>
+        <ul>
+          <li>Iraque: 2ª maior reserva de petróleo do mundo (~115 bilhões de barris)</li>
+          <li>Ameaça ao petrodólar: Saddam queria vender petróleo em euros</li>
+          <li>Projeto neoconservador: reconfigurar o Oriente Médio como "democracias pró-EUA"</li>
+        </ul>
+        <p><strong>Sem mandato da ONU:</strong> França, Alemanha e Rússia vetaram. Kofi Annan declarou a guerra "ilegal". Ruptura com o multilateralismo da Guerra do Golfo (1991).</p>
+        <p><strong>Consequências territoriais:</strong> Saddam executado (2006). Nenhuma ADM encontrada. Guerra civil xiitas/sunitas/curdos. Vácuo de poder → surgimento do ISIS (2013).</p>
+        
+      </div>
+    </div>
+
+  </div>
+  <button class="next-btn" onclick="showTab('fix')">Avançar para Fixação →</button>
+</div>
+
+<!-- ═══════════ TAB 3: FIXAÇÃO ═══════════ -->
+<div class="tab-pane" id="pane-fix">
+  <div class="sec-label">Seção 2 — Fixação · 15 minutos</div>
+  <div class="sec-title">Consolidando o Conhecimento</div>
+  <div class="rule"></div>
+
+  <p><strong>Atividade 3.1 — Linha do Tempo (clique para expandir análise):</strong></p>
+  <div class="timeline">
+    <div class="tl-item" onclick="this.classList.toggle('open')">
+      <div class="tl-year">1979</div><div class="tl-dot"></div>
+      <div class="tl-body"><div class="tl-title">Revolução Iraniana &amp; Invasão Soviética ao Afeganistão</div>
+        <div class="tl-desc">Dois eventos simultâneos que transformam o Oriente Médio</div>
+        <div class="tl-detail">Em 1979, dois eventos redefiniram a geopolítica regional: a Revolução Iraniana criou o 1º Estado islâmico moderno e rompeu com os EUA; a invasão soviética ao Afeganistão provocou o financiamento americano aos mujahideen — incluindo Osama Bin Laden. <strong>Paradoxo geopolítico:</strong> os EUA criaram indiretamente sua maior ameaça futura.</div>
+      </div>
+    </div>
+    <div class="tl-item" onclick="this.classList.toggle('open')">
+      <div class="tl-year">1980</div><div class="tl-dot"></div>
+      <div class="tl-body"><div class="tl-title">Início da Guerra Irã-Iraque</div>
+        <div class="tl-desc">Disputa territorial pelo Shatt al-Arab e Khuzestan</div>
+        <div class="tl-detail">Saddam julgou que o Irã estava enfraquecido pela revolução. O conflito durou 8 anos — ambos os lados usaram crianças soldado e o Iraque usou armas químicas (crimes de guerra documentados mas ignorados pelas potências). Nenhum vencedor territorial. O Iraque ficou endividado com o Kuwait — semente da próxima guerra.</div>
+      </div>
+    </div>
+    <div class="tl-item" onclick="this.classList.toggle('open')">
+      <div class="tl-year">1990</div><div class="tl-dot"></div>
+      <div class="tl-body"><div class="tl-title">Iraque Invade o Kuwait</div>
+        <div class="tl-desc">Disputa por dívida, fronteiras e petróleo</div>
+        <div class="tl-detail">O Iraque devia ~14 bilhões ao Kuwait. Saddam acusou o Kuwait de extrair petróleo além da cota da OPEP do campo Rumaila (na fronteira). Em agosto de 1990 anexou o Kuwait. A resposta foi a maior coalização militar desde a 2ª Guerra — com mandato da ONU e liderança americana.</div>
+      </div>
+    </div>
+    <div class="tl-item" onclick="this.classList.toggle('open')">
+      <div class="tl-year">2001</div><div class="tl-dot"></div>
+      <div class="tl-body"><div class="tl-title">11/09 &amp; Invasão do Afeganistão</div>
+        <div class="tl-desc">Atores não-estatais redefinem a segurança territorial global</div>
+        <div class="tl-detail">O 11/09 foi o ataque mais mortal em solo americano. A resposta foi a invasão do Afeganistão via OTAN (Art. 5º). É a guerra mais longa da história americana. A retirada em 2021 e a volta imediata do Taliban em horas levantam questões sobre os limites do poder militar na construção de democracias e soberania territorial.</div>
+      </div>
+    </div>
+    <div class="tl-item" onclick="this.classList.toggle('open')">
+      <div class="tl-year">2003</div><div class="tl-dot"></div>
+      <div class="tl-body"><div class="tl-title">Invasão do Iraque Sem Mandato da ONU</div>
+        <div class="tl-desc">Unilateralismo americano e crise do direito internacional</div>
+        <div class="tl-detail">A invasão dividiu o ocidente. França e Alemanha vetaram na ONU. Kofi Annan declarou a guerra "ilegal". As ADMs nunca foram encontradas. O Iraque mergulhou em guerra civil entre xiitas, sunitas e curdos — criando o vácuo territorial que gerou o Estado Islâmico (ISIS) em 2013.</div>
+      </div>
+    </div>
+  </div>
+
+  <p style="margin-top:20px"><strong>Atividade 3.2 — Quadro Comparativo Geográfico (preencha):</strong></p>
+  <table class="fill-table">
+    <thead><tr><th>Conflito</th><th>Países envolvidos</th><th>Recurso/Território em disputa</th><th>Papel dos EUA</th></tr></thead>
+    <tbody>
+      <tr><td>Revolução Iraniana</td><td><input placeholder="escreva..."></td><td><input placeholder="escreva..."></td><td><input placeholder="escreva..."></td></tr>
+      <tr><td>Guerra Irã-Iraque</td><td><input placeholder="escreva..."></td><td><input placeholder="escreva..."></td><td><input placeholder="escreva..."></td></tr>
+      <tr><td>Guerra do Golfo</td><td><input placeholder="escreva..."></td><td><input placeholder="escreva..."></td><td><input placeholder="escreva..."></td></tr>
+      <tr><td>11 de Setembro</td><td><input placeholder="escreva..."></td><td><input placeholder="escreva..."></td><td><input placeholder="escreva..."></td></tr>
+      <tr><td>G. Afeganistão</td><td><input placeholder="escreva..."></td><td><input placeholder="escreva..."></td><td><input placeholder="escreva..."></td></tr>
+      <tr><td>Invasão Iraque</td><td><input placeholder="escreva..."></td><td><input placeholder="escreva..."></td><td><input placeholder="escreva..."></td></tr>
+    </tbody>
+  </table>
+  <button class="next-btn" onclick="showTab('vest')">Avançar para Vestibular →</button>
+</div>
+
+<!-- ═══════════ TAB 4: VESTIBULAR ═══════════ -->
+<div class="tab-pane" id="pane-vest">
+  <div class="sec-label">Seção 4 — Vestibular · 20 minutos</div>
+  <div class="sec-title">Questões Estilo ENEM, Fuvest &amp; Unicamp</div>
+  <div class="rule"></div>
+  <p>Tente responder antes de clicar. O gabarito e a explicação aparecem automaticamente. <span id="scoreDisp" style="font-weight:700;color:var(--rust)">0 acertos / 0 respondidas</span></p>
+
+  <!-- Q1 -->
+  <div class="q-block" id="q1">
+    <div class="q-src">ENEM (estilo) — Território e Recursos</div>
+    <div class="q-text">O Oriente Médio concentra as maiores reservas de petróleo do planeta. Sobre a relação entre petróleo e geopolítica na região, é correto afirmar que:</div>
+    <ul class="q-opts">
+      <li class="q-opt" onclick="ans(this,'wrong','q1')"><span class="q-letter">A</span>O petróleo foi irrelevante nas guerras do Golfo (1991) e do Iraque (2003), que tiveram causas exclusivamente ideológicas.</li>
+      <li class="q-opt" onclick="ans(this,'correct','q1')"><span class="q-letter">B</span>A dependência energética das potências industriais transformou o Oriente Médio em zona de disputa geopolítica, onde interesses econômicos e militares se sobrepõem à soberania dos Estados locais.</li>
+      <li class="q-opt" onclick="ans(this,'wrong','q1')"><span class="q-letter">C</span>A OPEP foi criada para impedir qualquer conflito armado na região, garantindo a soberania plena dos países produtores.</li>
+      <li class="q-opt" onclick="ans(this,'wrong','q1')"><span class="q-letter">D</span>O Afeganistão, por ser o maior produtor de petróleo do mundo, foi o principal alvo da intervenção americana em 2001.</li>
+    </ul>
+    <div class="q-fb ok" id="fb-q1-ok">✅ <strong>Correto!</strong> A geopolítica do petróleo é o eixo central. A é errada pois o petróleo foi fator crucial em ambas as guerras. C ignora os conflitos que ocorreram apesar da OPEP. D é factualmente incorreto: o Afeganistão não possui reservas expressivas de petróleo — foi atacado por abrigar a Al-Qaeda.</div>
+    <div class="q-fb err" id="fb-q1-err">❌ <strong>Incorreto.</strong> A geopolítica do petróleo é o eixo central da região. A é errada pois o petróleo foi fator crucial em ambas. C ignora os conflitos apesar da OPEP. D é factualmente incorreto: o Afeganistão não é grande produtor de petróleo. <strong>Gabarito: B</strong></div>
+  </div>
+
+  <!-- Q2 -->
+  <div class="q-block" id="q2">
+    <div class="q-src">Fuvest (estilo) — Multilateralismo x Unilateralismo</div>
+    <div class="q-text">A principal diferença entre a Guerra do Golfo (1991) e a invasão americana ao Iraque (2003), do ponto de vista do direito internacional, é que:</div>
+    <ul class="q-opts">
+      <li class="q-opt" onclick="ans(this,'wrong','q2')"><span class="q-letter">A</span>Ambas as guerras foram aprovadas pelo Conselho de Segurança da ONU, mas tiveram objetivos diferentes.</li>
+      <li class="q-opt" onclick="ans(this,'wrong','q2')"><span class="q-letter">B</span>A Guerra do Golfo foi unilateral, enquanto a de 2003 foi multilateral com amplo apoio europeu.</li>
+      <li class="q-opt" onclick="ans(this,'correct','q2')"><span class="q-letter">C</span>A Guerra do Golfo contou com mandato da ONU e coalização de 34 países; a invasão de 2003 ocorreu sem mandato, sendo declarada ilegal pelo secretário-geral da ONU.</li>
+      <li class="q-opt" onclick="ans(this,'wrong','q2')"><span class="q-letter">D</span>Apenas a invasão de 2003 teve motivações relacionadas ao petróleo.</li>
+    </ul>
+    <div class="q-fb ok" id="fb-q2-ok">✅ <strong>Correto!</strong> Em 1991, ação sob Capítulo VII da Carta da ONU — legítima. Em 2003, os EUA agiram unilateralmente após veto francês e russo. Kofi Annan declarou a invasão "contrária à Carta da ONU".</div>
+    <div class="q-fb err" id="fb-q2-err">❌ A e B são factualmente incorretos. D ignora que o petróleo foi fator em ambas. A distinção central é <strong>mandato ONU (1991) vs sem mandato (2003)</strong>. <strong>Gabarito: C</strong></div>
+  </div>
+
+  <!-- Q3 -->
+  <div class="q-block" id="q3">
+    <div class="q-src">Unicamp (estilo) — Efeito Bumerangue</div>
+    <div class="q-text">Os EUA financiaram grupos islâmicos radicais no Afeganistão nos anos 1980 para combater a URSS. Vinte anos depois, esses grupos constituíam a principal ameaça à segurança americana. Esse trecho exemplifica o conceito geopolítico de:</div>
+    <ul class="q-opts">
+      <li class="q-opt" onclick="ans(this,'wrong','q3')"><span class="q-letter">A</span>Determinismo geográfico — as condições físicas do Afeganistão inevitavelmente geram instabilidade.</li>
+      <li class="q-opt" onclick="ans(this,'wrong','q3')"><span class="q-letter">B</span>Imperialismo cultural — imposição de valores ocidentais a povos muçulmanos.</li>
+      <li class="q-opt" onclick="ans(this,'correct','q3')"><span class="q-letter">C</span>Consequências não intencionais da política de poder — intervenções estratégicas que geram ameaças futuras imprevisíveis ("efeito bumerangue").</li>
+      <li class="q-opt" onclick="ans(this,'wrong','q3')"><span class="q-letter">D</span>Balança de poder — equilíbrio entre potências regionais no sistema internacional.</li>
+    </ul>
+    <div class="q-fb ok" id="fb-q3-ok">✅ <strong>Correto!</strong> A Al-Qaeda foi produto indireto da Operação Ciclone (CIA, anos 1980). Osama Bin Laden foi um dos mujahideen financiados. Isso exemplifica as consequências não intencionais de longo prazo da política de poder.</div>
+    <div class="q-fb err" id="fb-q3-err">❌ A ignora a agência humana. B não capta a ironia histórica. D não se aplica. O conceito é o "efeito bumerangue" — políticas estratégicas que se voltam contra seu criador. <strong>Gabarito: C</strong></div>
+  </div>
+
+  <!-- Q4 -->
+  <div class="q-block" id="q4">
+    <div class="q-src">PAS/UnB (estilo) — Estado Frágil e Soberania</div>
+    <div class="q-text">O fracasso do state-building americano no Afeganistão (2001–2021), evidenciado pela volta do Taliban em horas após a retirada, está associado geograficamente a:</div>
+    <ul class="q-opts">
+      <li class="q-opt" onclick="ans(this,'wrong','q4')"><span class="q-letter">A</span>Abundância de recursos naturais que favoreceu grupos armados locais na resistência à ocupação.</li>
+      <li class="q-opt" onclick="ans(this,'wrong','q4')"><span class="q-letter">B</span>Intervenção excessiva da ONU que impediu os EUA de estabelecer um governo estável.</li>
+      <li class="q-opt" onclick="ans(this,'correct','q4')"><span class="q-letter">C</span>Fragmentação étnica e tribal, geografia montanhosa, fronteiras porosas com o Paquistão e ausência histórica de Estado centralizado legítimo.</li>
+      <li class="q-opt" onclick="ans(this,'wrong','q4')"><span class="q-letter">D</span>Resistência da população afegã ao islamismo, gerando conflitos internos independentes da presença americana.</li>
+    </ul>
+    <div class="q-fb ok" id="fb-q4-ok">✅ <strong>Correto!</strong> Os fatores geográficos e históricos são determinantes: terreno montanhoso favorece guerrilha, fragmentação étnica impede coesão, fronteiras porosas com o Paquistão garantiram refúgio ao Taliban, e o Afeganistão nunca teve Estado centralizado legítimo.</div>
+    <div class="q-fb err" id="fb-q4-err">❌ A: Afeganistão não tem grandes recursos. B: factualmente incorreto. D: inverte a realidade — o povo afegão é majoritariamente muçulmano. <strong>Gabarito: C</strong></div>
+  </div>
+
+  <!-- Q5 -->
+  <div class="q-block" id="q5">
+    <div class="q-src">ENEM (estilo) — Síntese IB DP: Território, Poder e Soberania</div>
+    <div class="q-text">Qual afirmativa relaciona de forma mais precisa os conceitos de território, poder e soberania com os conflitos do Oriente Médio entre 1979 e 2003?</div>
+    <ul class="q-opts">
+      <li class="q-opt" onclick="ans(this,'wrong','q5')"><span class="q-letter">A</span>Os conflitos foram puramente religiosos, sem relação com disputas por recursos naturais ou território.</li>
+      <li class="q-opt" onclick="ans(this,'wrong','q5')"><span class="q-letter">B</span>A soberania dos Estados da região foi sempre respeitada pelas grandes potências no período analisado.</li>
+      <li class="q-opt" onclick="ans(this,'correct','q5')"><span class="q-letter">C</span>Os conflitos revelam sobreposição entre disputas por território-recurso (petróleo, fronteiras), exercício de poder (hard/soft power) e crises de soberania (invasões sem mandato, Estados frágeis) — conceitos interdependentes.</li>
+      <li class="q-opt" onclick="ans(this,'wrong','q5')"><span class="q-letter">D</span>O petróleo foi o único fator relevante, tornando os aspectos religiosos e territoriais irrelevantes para a análise geográfica.</li>
+    </ul>
+    <div class="q-fb ok" id="fb-q5-ok">✅ <strong>Excelente!</strong> Esta é a síntese mais sofisticada — e o tipo de raciocínio que garante nota alta no ENEM e no IB. Território, poder e soberania são interdependentes: petróleo (território-recurso), hard power americano, soft power iraniano e erosão da soberania iraquiana são dimensões inseparáveis dos mesmos conflitos.</div>
+    <div class="q-fb err" id="fb-q5-err">❌ A e B contradizem fatos históricos documentados. D é reducionista. A resposta C captura a multicausalidade e a interdependência dos conceitos geográficos centrais. <strong>Gabarito: C</strong></div>
+  </div>
+
+  <button class="next-btn" onclick="showTab('ref')">Avançar para Reflexão →</button>
+</div>
+
+<!-- ═══════════ TAB 5: REFLEXÃO ═══════════ -->
+<div class="tab-pane" id="pane-ref">
+  <div class="sec-label">Seções 3 &amp; 4 — Conclusão &amp; Reflexão · 10 minutos</div>
+  <div class="sec-title">Reflexão sobre os Objetivos</div>
+  <div class="rule"></div>
+
+  <div class="info-box ib-teal">
+    <div class="ib-stripe"></div>
+    <div class="ib-body">
+      <strong>📝 Síntese da Aula</strong>
+      <p>Os seis conflitos formam uma cadeia causal territorial e de poder: petróleo, islamismo político, Guerra Fria, unipolaridade americana e colapso do multilateralismo. Território, poder e soberania são conceitos interdependentes — não podem ser analisados separadamente.</p>
+    </div>
+  </div>
+
+  <div class="reflect-card">
+    <h4>Reflexão 1 — Autoavaliação dos Objetivos</h4>
+    <p style="font-size:.82rem;color:var(--mid);margin-bottom:8px">Releia os 5 objetivos da Seção 1.1. Para cada um, avalie: consegui atingir? O que ainda ficou com dúvida?</p>
+    <textarea placeholder="Escreva sua autoavaliação aqui..."></textarea>
+    <button onclick="saveReflect(this)" style="margin-top:8px;background:var(--teal);color:#fff;border:none;padding:7px 16px;border-radius:3px;cursor:pointer;font-family:inherit;font-size:.85rem;font-weight:700">Salvar</button>
+    <div class="saved-msg">✓ Resposta registrada!</div>
+  </div>
+
+  <div class="reflect-card">
+    <h4>Reflexão 2 — Parágrafo Argumentativo (estilo ENEM / IB)</h4>
+    <p style="font-size:.82rem;color:var(--mid);margin-bottom:8px">Em que medida as intervenções militares americanas no Oriente Médio após o 11 de Setembro aumentaram ou diminuíram a segurança global? Escreva um parágrafo com mínimo 2 evidências dos conflitos estudados.</p>
+    <textarea placeholder="Seu parágrafo argumentativo..."></textarea>
+    <button onclick="saveReflect(this)" style="margin-top:8px;background:var(--teal);color:#fff;border:none;padding:7px 16px;border-radius:3px;cursor:pointer;font-family:inherit;font-size:.85rem;font-weight:700">Salvar</button>
+    <div class="saved-msg">✓ Resposta registrada!</div>
+  </div>
+
+  <div class="reflect-card">
+    <h4>Reflexão 3 — Conexão com o Presente</h4>
+    <p style="font-size:.82rem;color:var(--mid);margin-bottom:8px">O Estado Islâmico (ISIS/DAESH) surgiu em 2013, em parte como consequência do vácuo de poder criado pela invasão americana ao Iraque. Como você conecta esse fato ao que estudou? O que ele diz sobre as consequências de políticas de poder de curto prazo?</p>
+    <textarea placeholder="Sua análise..."></textarea>
+    <button onclick="saveReflect(this)" style="margin-top:8px;background:var(--teal);color:#fff;border:none;padding:7px 16px;border-radius:3px;cursor:pointer;font-family:inherit;font-size:.85rem;font-weight:700">Salvar</button>
+    <div class="saved-msg">✓ Resposta registrada!</div>
+  </div>
+
+  <button class="next-btn" onclick="showTab('diff')">Ver Diferenciação →</button>
+</div>
+
+<!-- ═══════════ TAB 6: DIFERENCIAÇÃO ═══════════ -->
+<div class="tab-pane" id="pane-diff">
+  <div class="sec-label">Seção 5 — Diferenciação</div>
+  <div class="sec-title">Atividades por Nível</div>
+  <div class="rule"></div>
+  <p>Escolha o nível que melhor descreve onde você está hoje:</p>
+
+  <div class="diff-tabs">
+    <div class="diff-tab active" onclick="showDiff('base',this)">🔵 Base</div>
+    <div class="diff-tab" onclick="showDiff('med',this)">🟡 Intermediário</div>
+    <div class="diff-tab" onclick="showDiff('adv',this)">🔴 Avançado / IB</div>
+  </div>
+
+  <div class="diff-pane active" id="dp-base">
+    <div class="info-box ib-blue"><div class="ib-stripe"></div><div class="ib-body">
+      <strong>Para quem está consolidando o conteúdo</strong>
+      <p>Escreva um texto de 8–10 linhas narrando a "história geopolítica" do Oriente Médio de 1979 a 2003, usando os 6 conflitos como capítulos. Inclua: quem, onde, por quê e o que mudou no mapa de poder.</p>
+    </div></div>
+    <div class="reflect-card"><h4>Sua narrativa geopolítica:</h4>
+      <textarea style="min-height:180px" placeholder="Era uma vez o Oriente Médio em 1979..."></textarea>
+      <button onclick="saveReflect(this)" style="margin-top:8px;background:var(--blue);color:#fff;border:none;padding:7px 16px;border-radius:3px;cursor:pointer;font-family:inherit;font-size:.85rem;font-weight:700">Salvar</button>
+      <div class="saved-msg">✓ Registrado!</div>
+    </div>
+  </div>
+
+  <div class="diff-pane" id="dp-med">
+    <div class="info-box ib-gold"><div class="ib-stripe"></div><div class="ib-body">
+      <strong>Para quem domina o básico</strong>
+      <p>Compare dois conflitos (mínimo 15 linhas): Como o petróleo funcionou como fator geopolítico em ambos? Como as grandes potências usaram esses conflitos para expandir sua esfera de influência territorial?</p>
+    </div></div>
+    <div class="reflect-card"><h4>Análise comparativa:</h4>
+      <textarea style="min-height:250px" placeholder="Escolhi comparar ... e ..."></textarea>
+      <button onclick="saveReflect(this)" style="margin-top:8px;background:var(--gold);color:#fff;border:none;padding:7px 16px;border-radius:3px;cursor:pointer;font-family:inherit;font-size:.85rem;font-weight:700">Salvar</button>
+      <div class="saved-msg">✓ Registrado!</div>
+    </div>
+  </div>
+
+  <div class="diff-pane" id="dp-adv">
+    <div class="info-box ib-rust"><div class="ib-stripe"></div><div class="ib-body">
+      <strong>Avançado — IB DP Extended Response</strong>
+      <p><strong>Questão:</strong> "Em que medida o conceito de território — como espaço físico, recurso estratégico e construção simbólica de identidade nacional — explica os principais conflitos do Oriente Médio entre 1979 e 2003? Refira-se a pelo menos três conflitos."</p>
+      <p style="margin-top:6px"><strong>Estrutura IB:</strong> Introdução (defina as 3 dimensões de território) → Tese 1: petróleo como recurso → Tese 2: fronteiras e soberania → Tese 3: identidade religiosa/territorial → Conclusão avaliativa.</p>
+    </div></div>
+    <div class="reflect-card"><h4>Seu ensaio (400–600 palavras):</h4>
+      <textarea style="min-height:350px" placeholder="Introdução: O conceito de território, no contexto do IB DP, pode ser compreendido em três dimensões..."></textarea>
+      <button onclick="saveReflect(this)" style="margin-top:8px;background:var(--rust);color:#fff;border:none;padding:7px 16px;border-radius:3px;cursor:pointer;font-family:inherit;font-size:.85rem;font-weight:700">Salvar</button>
+      <div class="saved-msg">✓ Registrado!</div>
+    </div>
+  </div>
+
+  <div class="info-box ib-teal" style="margin-top:16px">
+    <div class="ib-stripe"></div>
+    <div class="ib-body">
+      <strong>🏆 Parabéns por concluir a aula!</strong>
+      <p>Se você completou todas as seções, realizou uma aula dupla completa e autônoma. Este material será revisado com a Professora Ingred Alencar. O conteúdo é recorrente no ENEM, Fuvest, Unicamp e PAS/UnB.</p>
+    </div>
+  </div>
+</div>
+
+<!-- SCORE BAR -->
+<div class="score-bar">
+  <span class="score-dot"></span>
+  <span style="color:var(--mid)">Questões:</span>
+  <span style="font-weight:700;font-size:1rem" id="scoreFinal">0/5</span>
+  <span style="color:var(--mid);font-size:11px" id="scoreMsg">Responda as questões na aba Vestibular</span>
+</div>
+
+<!-- FOOTER -->
+<div class="doc-footer">
+  <img src="data:image/png;base64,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/GMzLdsAADo6aVRYdFhNTDpjb20uYWRvYmUueG1wAAAAAAA8P3hwYWNrZXQgYmVnaW49Iu+7vyIgaWQ9Ilc1TTBNcENlaGlIenJlU3pOVGN6a2M5ZCI/Pgo8eDp4bXBtZXRhIHhtbG5zOng9ImFkb2JlOm5zOm1ldGEvIiB4OnhtcHRrPSJBZG9iZSBYTVAgQ29yZSA1LjYtYzEzOCA3OS4xNTk4MjQsIDIwMTYvMDkvMTQtMDE6MDk6MDEgICAgICAgICI+CiAgIDxyZGY6UkRGIHhtbG5zOnJkZj0iaHR0cDovL3d3dy53My5vcmcvMTk5OS8wMi8yMi1yZGYtc3ludGF4LW5zIyI+CiAgICAgIDxyZGY6RGVzY3JpcHRpb24gcmRmOmFib3V0PSIiCiAgICAgICAgICAgIHhtbG5zOnhtcD0iaHR0cDovL25zLmFkb2JlLmNvbS94YXAvMS4wLyIKICAgICAgICAgICAgeG1sbnM6eG1wTU09Imh0dHA6Ly9ucy5hZG9iZS5jb20veGFwLzEuMC9tbS8iCiAgICAgICAgICAgIHhtbG5zOnN0RXZ0PSJodHRwOi8vbnMuYWRvYmUuY29tL3hhcC8xLjAvc1R5cGUvUmVzb3VyY2VFdmVudCMiCiAgICAgICAgICAgIHhtbG5zOmRjPSJodHRwOi8vcHVybC5vcmcvZGMvZWxlbWVudHMvMS4xLyIKICAgICAgICAgICAgeG1sbnM6cGhvdG9zaG9wPSJodHRwOi8vbnMuYWRvYmUuY29tL3Bob3Rvc2hvcC8xLjAvIgogICAgICAgICAgICB4bWxuczp0aWZmPSJodHRwOi8vbnMuYWRvYmUuY29tL3RpZmYvMS4wLyIKICAgICAgICAgICAgeG1sbnM6ZXhpZj0iaHR0cDovL25zLmFkb2JlLmNvbS9leGlmLzEuMC8iPgogICAgICAgICA8eG1wOkNyZWF0b3JUb29sPkFkb2JlIFBob3Rvc2hvcCBDQyAyMDE3IChNYWNpbnRvc2gpPC94bXA6Q3JlYXRvclRvb2w+CiAgICAgICAgIDx4bXA6Q3JlYXRlRGF0ZT4yMDE2LTExLTMwVDE2OjA1OjIxKzAxOjAwPC94bXA6Q3JlYXRlRGF0ZT4KICAgICAgICAgPHhtcDpNZXRhZGF0YURhdGU+MjAxNi0xMS0zMFQxNjowNToyMSswMTowMDwveG1wOk1ldGFkYXRhRGF0ZT4KICAgICAgICAgPHhtcDpNb2RpZnlEYXRlPjIwMTYtMTEtMzBUMTY6MDU6MjErMDE6MDA8L3htcDpNb2RpZnlEYXRlPgogICAgICAgICA8eG1wTU06SW5zdGFuY2VJRD54bXAuaWlkOmZiY2I3MjdhLWVhNzktNDg0My04NzE1LTZhMTFhNjM2ODZlNDwveG1wTU06SW5zdGFuY2VJRD4KICAgICAgICAgPHhtcE1NOkRvY3VtZW50SUQ+YWRvYmU6ZG9jaWQ6cGhvdG9zaG9wOmE1YzdhYTJlLWY3OWMtMTE3OS1hY2E2LWUzMmU2ZjRjMWU5NTwveG1wTU06RG9jdW1lbnRJRD4KICAgICAgICAgPHhtcE1NOk9yaWdpbmFsRG9jdW1lbnRJRD54bXAuZGlkOjZlMWM3ZThhLWE3M2YtNDI3My1iMjc3LWY2Mzk1N2YwNjlhZDwveG1wTU06T3JpZ2luYWxEb2N1bWVudElEPgogICAgICAgICA8eG1wTU06SGlzdG9yeT4KICAgICAgICAgICAgPHJkZjpTZXE+CiAgICAgICAgICAgICAgIDxyZGY6bGkgcmRmOnBhcnNlVHlwZT0iUmVzb3VyY2UiPgogICAgICAgICAgICAgICAgICA8c3RFdnQ6YWN0aW9uPmNyZWF0ZWQ8L3N0RXZ0OmFjdGlvbj4KICAgICAgICAgICAgICAgICAgPHN0RXZ0Omluc3RhbmNlSUQ+eG1wLmlpZDo2ZTFjN2U4YS1hNzNmLTQyNzMtYjI3Ny1mNjM5NTdmMDY5YWQ8L3N0RXZ0Omluc3RhbmNlSUQ+CiAgICAgICAgICAgICAgICAgIDxzdEV2dDp3aGVuPjIwMTYtMTEtMzBUMTY6MDU6MjErMDE6MDA8L3N0RXZ0OndoZW4+CiAgICAgICAgICAgICAgICAgIDxzdEV2dDpzb2Z0d2FyZUFnZW50PkFkb2JlIFBob3Rvc2hvcCBDQyAyMDE3IChNYWNpbnRvc2gpPC9zdEV2dDpzb2Z0d2FyZUFnZW50PgogICAgICAgICAgICAgICA8L3JkZjpsaT4KICAgICAgICAgICAgICAgPHJkZjpsaSByZGY6cGFyc2VUeXBlPSJSZXNvdXJjZSI+CiAgICAgICAgICAgICAgICAgIDxzdEV2dDphY3Rpb24+c2F2ZWQ8L3N0RXZ0OmFjdGlvbj4KICAgICAgICAgICAgICAgICAgPHN0RXZ0Omluc3RhbmNlSUQ+eG1wLmlpZDpmYmNiNzI3YS1lYTc5LTQ4NDMtODcxNS02YTExYTYzNjg2ZTQ8L3N0RXZ0Omluc3RhbmNlSUQ+CiAgICAgICAgICAgICAgICAgIDxzdEV2dDp3aGVuPjIwMTYtMTEtMzBUMTY6MDU6MjErMDE6MDA8L3N0RXZ0OndoZW4+CiAgICAgICAgICAgICAgICAgIDxzdEV2dDpzb2Z0d2FyZUFnZW50PkFkb2JlIFBob3Rvc2hvcCBDQyAyMDE3IChNYWNpbnRvc2gpPC9zdEV2dDpzb2Z0d2FyZUFnZW50PgogICAgICAgICAgICAgICAgICA8c3RFdnQ6Y2hhbmdlZD4vPC9zdEV2dDpjaGFuZ2VkPgogICAgICAgICAgICAgICA8L3JkZjpsaT4KICAgICAgICAgICAgPC9yZGY6U2VxPgogICAgICAgICA8L3htcE1NOkhpc3Rvcnk+CiAgICAgICAgIDxkYzpmb3JtYXQ+aW1hZ2UvcG5nPC9kYzpmb3JtYXQ+CiAgICAgICAgIDxwaG90b3Nob3A6Q29sb3JNb2RlPjM8L3Bob3Rvc2hvcDpDb2xvck1vZGU+CiAgICAgICAgIDxwaG90b3Nob3A6SUNDUHJvZmlsZT5zUkdCIElFQzYxOTY2LTIuMTwvcGhvdG9zaG9wOklDQ1Byb2ZpbGU+CiAgICAgICAgIDx0aWZmOk9yaWVudGF0aW9uPjE8L3RpZmY6T3JpZW50YXRpb24+CiAgICAgICAgIDx0aWZmOlhSZXNvbHV0aW9uPjMwMDAwMDAvMTAwMDA8L3RpZmY6WFJlc29sdXRpb24+CiAgICAgICAgIDx0aWZmOllSZXNvbHV0aW9uPjMwMDAwMDAvMTAwMDA8L3RpZmY6WVJlc29sdXRpb24+CiAgICAgICAgIDx0aWZmOlJlc29sdXRpb25Vbml0PjI8L3RpZmY6UmVzb2x1dGlvblVuaXQ+CiAgICAgICAgIDxleGlmOkNvbG9yU3BhY2U+MTwvZXhpZjpDb2xvclNwYWNlPgogICAgICAgICA8ZXhpZjpQaXhlbFhEaW1lbnNpb24+MTk5PC9leGlmOlBpeGVsWERpbWVuc2lvbj4KICAgICAgICAgPGV4aWY6UGl4ZWxZRGltZW5zaW9uPjE5NTwvZXhpZjpQaXhlbFlEaW1lbnNpb24+CiAgICAgIDwvcmRmOkRlc2NyaXB0aW9uPgogICA8L3JkZjpSREY+CjwveDp4bXBtZXRhPgogICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgCiAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAKICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgIAogICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgCiAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAKICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgIAogICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgCiAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAKICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgIAogICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgCiAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAKICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgIAogICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgCiAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAKICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgIAogICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgCiAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAKICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgIAogICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgCiAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAKICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgIAogICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgCiAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAKICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgIAogICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgCiAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAKICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgIAogICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgCiAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAKICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgIAogICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgCiAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAKICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgIAogICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgCiAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAKICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgIAogICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgCiAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAKICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgIAogICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgCiAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAKICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgIAogICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgCiAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAKICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgIAogICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgCiAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAKICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgIAogICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgCiAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAKICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgIAogICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgCiAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAKICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgIAogICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgCiAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAKICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgIAogICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgCiAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAKICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgIAogICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgCiAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAKICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgIAogICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgCiAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAKICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgIAogICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgCiAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAKICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgIAogICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgCiAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAKICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgIAogICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgCiAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAKICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgIAogICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgCiAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAKICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgIAogICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgCiAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAKICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgIAogICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgCiAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAKICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgIAogICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgCiAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAKICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgIAogICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgCiAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAKICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgIAogICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgCiAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAKICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgIAogICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgCiAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAKICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgIAogICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgCiAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAKICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgIAogICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgCiAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAKICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgIAogICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgCiAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAKICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgIAogICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgCiAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAKICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgIAogICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgCiAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAKICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgIAogICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgCiAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAKICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgIAogICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgCiAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAKICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgIAogICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgCiAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAKICAgICAgICAgICAgICAgICAgICAgICAgICAgIAo8P3hwYWNrZXQgZW5kPSJ3Ij8+nzLy/QAAACBjSFJNAAB6JQAAgIMAAPn/AACA6QAAdTAAAOpgAAA6mAAAF2+SX8VGAABXZ0lEQVR42uydd3gc1fm276PeLMu9494wxjbF9J6hGr7QIQQIHVIIJUDmlxBjIJlAIEACmEAIJBBq6KYOHdMM7g333uQiq9ed8/1xzq5mR7N9JUugc1261t46O3ueedvzPq+gc7XKEoZVAgwBegPdgR5AT6AbUADkABlAsX6JA1QAElin79sI1ADbgUqgDCiVtlnWeYZbf2V1noKUAJAHjAX2BcYDIzQghgBdXU/dDawEVgBrgdV6w+8AtujbammblXF8Zudv1la/b+cpiBsIGcA44DD9tz8wCsh0Pa0GmAfM1rcLgVXSNnd1nsFOcHzfADEOOAEwgEM81qBMA2AuMEf/LZe2Geg8c53g+D6CIRc4HpgCnAQMcj28BPhM/30ubXNt5xnrBMcPBRDnAKe5AuRtwDvA28D70jZ3dm6XTnD8UECxP3AZcD5Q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" alt="IB World School">
+  <div>
+    <div style="font-weight:700;color:var(--blue)">SIS Swiss International School &nbsp;·&nbsp; IB World School</div>
+    <div>Conflitos do Oriente Médio &nbsp;·&nbsp; 3ª Série EM &nbsp;·&nbsp; Professora Ingred Alencar</div>
+  </div>
+</div>
+
+<script>
+// Timer
+let total=90*60, rem=90*60, iv=null;
+function fmt(s){let m=Math.floor(s/60),sec=s%60;return(m<10?'0':'')+m+':'+(sec<10?'0':'')+sec}
+function tick(){if(rem<=0){clearInterval(iv);iv=null;document.getElementById('timerDisp').textContent='00:00';return}rem--;document.getElementById('timerDisp').textContent=fmt(rem);document.getElementById('tFill').style.width=((total-rem)/total*100)+'%';let e=total-rem;document.getElementById('aulaInd').textContent=e<2700?'Aula 1 · '+Math.floor(e/60)+' min':'Aula 2 · '+Math.floor((e-2700)/60)+' min'}
+function startTimer(){if(!iv)iv=setInterval(tick,1000)}
+function pauseTimer(){clearInterval(iv);iv=null}
+function resetTimer(){clearInterval(iv);iv=null;rem=total;document.getElementById('timerDisp').textContent=fmt(rem);document.getElementById('tFill').style.width='0%';document.getElementById('aulaInd').textContent='Aula 1 de 2 · 45 min cada'}
+
+// Tabs
+function showTab(id){document.querySelectorAll('.tab-pane').forEach(p=>p.classList.remove('active'));document.querySelectorAll('.nav-tab').forEach(t=>t.classList.remove('active'));document.getElementById('pane-'+id).classList.add('active');document.getElementById('tab-'+id).classList.add('active');window.scrollTo(0,0)}
+
+// Cards
+function toggleCard(c){c.classList.toggle('open')}
+
+// Quiz
+let sc={c:0,t:0},done={};
+function ans(el,type,qid){
+  if(done[qid])return;done[qid]=true;sc.t++;
+  el.closest('.q-block').querySelectorAll('.q-opt').forEach(o=>o.classList.add('revealed'));
+  if(type==='correct'){el.classList.add('correct');sc.c++;document.getElementById('fb-'+qid+'-ok').classList.add('show')}
+  else{el.classList.add('wrong');document.getElementById('fb-'+qid+'-err').classList.add('show');el.closest('.q-block').querySelectorAll('.q-opt').forEach(o=>{if(o.onclick&&o.getAttribute('onclick')&&o.getAttribute('onclick').includes("'correct'"))o.classList.add('correct')})}
+  document.getElementById('scoreFinal').textContent=sc.c+'/'+sc.t;
+  document.getElementById('scoreDisp').textContent=sc.c+' acertos / '+sc.t+' respondidas';
+  document.getElementById('scoreMsg').textContent=sc.t===5?['','Continue!','Bom início!','Indo bem!','Muito bem!','Excelente!'][sc.c]:'Responda as questões na aba Vestibular';
+}
+
+// Differentiation
+function showDiff(id,el){document.querySelectorAll('.diff-tab').forEach(t=>t.classList.remove('active'));document.querySelectorAll('.diff-pane').forEach(p=>p.classList.remove('active'));document.getElementById('dp-'+id).classList.add('active');el.classList.add('active')}
+
+// Save reflections
+function saveReflect(btn){btn.nextElementSibling.style.display='block';setTimeout(()=>btn.nextElementSibling.style.display='none',2500)}
+</script>
+</body></html>
